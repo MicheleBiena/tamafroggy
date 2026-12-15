@@ -1,0 +1,5 @@
+# Content guide
+
+Edit the catalog in `src/data.ts`; types in `src/types.ts` define the fields. Add a stable unique hobby ID and Italian name. The protagonist is always a frog and no species selector should be added. Add a location with ID and Italian name, then reference it from compatible activities and events. Add an NPC with ID, Italian name, species, description, personality, interests and replaceable asset path; new games initialize an independent relationship automatically. Existing saves need a migration when adding an NPC.
+
+Activities declare category, locations, optional hobby and condition, and effects. Ensure rest and completing each day remain possible with minimal stats. Events are declarative graphs; see EVENT_SCHEMA.md. Use conditions to vary context rather than mark answers as correct. Avoid a dominant activity and keep refusal and solitude viable. Desires have IDs, text and optional conditions; they are suggestions. Run tests, typecheck and build after edits. All player-facing copy must be Italian; do not use real or health-related personal information.

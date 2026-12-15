@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "onboarding": true,
+  "protagonist": {"name":"Lilla","species":"frog","hobbies":["reading"]},
+  "day": 1, "moment":"morning", "actions":0, "dayEnded":false, "location":"park",
+  "stats":{"socialEnergy":73,"serenity":50,"connection":50},
+  "emotion":"neutral", "desire":null,
+  "relationships":{
+    "pip":{"familiarity":0,"trust":0,"lastInteraction":null,"interactions":0,"flags":[],"sharedEvents":[]},
+    "nocciola":{"familiarity":0,"trust":0,"lastInteraction":null,"interactions":0,"flags":[],"sharedEvents":[]},
+    "luna":{"familiarity":0,"trust":0,"lastInteraction":null,"interactions":0,"flags":[],"sharedEvents":[]},
+    "pepe":{"familiarity":0,"trust":0,"lastInteraction":null,"interactions":0,"flags":[],"sharedEvents":[]}
+  },
+  "eventHistory":[],"choices":[],"flags":[],"scheduled":[],
+  "currentEvent":{"id":"ambiguous","node":"reply"},
+  "currentActivity":{"id":"walk","token":"1:0"},
+  "recentActivities":[],"introDay":1,"freeMode":false,"memories":[]
+}

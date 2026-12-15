@@ -1,0 +1,16 @@
+{
+  "name": "TamaFroggy – Vita da rana",
+  "short_name": "TamaFroggy",
+  "lang": "it",
+  "display": "standalone",
+  "background_color": "#F3F0DC",
+  "theme_color": "#F3F0DC",
+  "orientation": "portrait-primary",
+  "start_url": "./",
+  "scope": "./",
+  "icons": [
+    { "src": "./assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
