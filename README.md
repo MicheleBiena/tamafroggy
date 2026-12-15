@@ -16,7 +16,9 @@ Le icone dell'interfaccia usano disegni SVG provvisori. I PNG pixel art opzional
 
 ## Pubblicazione su GitHub Pages
 
-Il repository privato e `https://github.com/MicheleBiena/tamafroggy`; il futuro indirizzo e `https://michelebiena.github.io/tamafroggy/`. GitHub Pages non e stato attivato e nessun deploy e stato effettuato. Per preparare `dist` con la base `/tamafroggy/` su Windows o altri sistemi:
+Il repository è [MicheleBiena/tamafroggy](https://github.com/MicheleBiena/tamafroggy) e l'indirizzo pubblico previsto è [michelebiena.github.io/tamafroggy/](https://michelebiena.github.io/tamafroggy/). Il workflow `.github/workflows/deploy.yml` esegue test, typecheck e build a ogni push su `main` o avvio manuale; solo se tutti riescono pubblica `dist` su GitHub Pages. Nelle impostazioni del repository, in **Settings → Pages → Build and deployment**, selezionare **GitHub Actions** come sorgente. Eventuali regole di protezione dell'ambiente `github-pages` possono richiedere approvazione.
+
+Per preparare `dist` localmente con la base `/tamafroggy/` su Windows o altri sistemi:
 
 ```sh
 npm run build:pages
@@ -28,8 +30,6 @@ La build standard usa la base relativa (`./`) per lo sviluppo e altri hosting. P
 $env:TAMAFROGGY_BASE = '/altra-sottocartella/'
 npm run build
 ```
-
-Quando si decidera di pubblicare, configurare GitHub Pages secondo le opzioni disponibili per il repository e distribuire il contenuto della build `dist`. Nessun workflow di deploy e stato configurato.
 
 Il manifest usa URL relativi alla propria posizione per avvio, scope e icone; favicon, logo e asset usano la base Vite. La navigazione avviene nello stato dell'applicazione senza route da configurare sul server. I salvataggi sono in localStorage e appartengono all'origine: quelli su localhost o su un altro dominio non vengono trasferiti automaticamente; usare esportazione e importazione. Lo scope dell'app installata resta limitato alla sottocartella. Il manifest predispone l'installazione, senza service worker ne funzionamento offline; l'installazione effettiva dipende da browser e dispositivo e va verificata in pubblicazione.
 
