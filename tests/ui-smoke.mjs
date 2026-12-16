@@ -78,7 +78,7 @@ try {
  assert.equal(await page.locator('.reduce-motion').count(),1);
  await page.locator('#motion').uncheck();
  await page.locator('[data-action="credits-open"]').click();
- assert.match(await page.locator('main').innerText(),/Pagina 1 di 3/);
+ assert.match(await page.locator('main').innerText(),/Pagina 1 di 2/);
  await page.locator('[data-action="credits-next"]').click();
  assert.match(await page.locator('main').innerText(),/Michele Biena/);
  await page.locator('[data-action="credits-skip"]').click();

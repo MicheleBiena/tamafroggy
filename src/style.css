@@ -55,19 +55,19 @@
 
 /* Scene positioning stays on the wrappers; motion is applied to their images. */
 .pet{animation:none;transform-origin:bottom center}
-.pet img,.npc-position .npc{transform-origin:bottom center;animation:frog-idle var(--idle-duration,3.8s) ease-in-out infinite}
-.pet[data-emotion="tired"]{--idle-duration:5s;--idle-distance:-1px}
-.pet[data-emotion="worried"]{--idle-duration:3.3s;--idle-distance:-1px}
+.pet img,.npc-position .npc{transform-origin:bottom center;animation:frog-idle var(--idle-duration,2.6s) ease-in-out infinite}
+.pet[data-emotion="tired"]{--idle-duration:3.7s;--idle-distance:-1px}
+.pet[data-emotion="worried"]{--idle-duration:2.3s;--idle-distance:-2px}
 .pet[data-emotion="worried"] img{animation-name:frog-worried}
-.pet[data-emotion="sad"]{--idle-duration:6s;--idle-distance:-1px}
-.pet[data-emotion="relaxed"],.pet[data-emotion="sleeping"]{--idle-duration:5s;--idle-distance:-1px}
+.pet[data-emotion="sad"]{--idle-duration:4.3s;--idle-distance:-1px}
+.pet[data-emotion="relaxed"],.pet[data-emotion="sleeping"]{--idle-duration:3.8s;--idle-distance:-1px}
 .pet--happy-enter{animation:happy-hop 300ms ease-out}
 .npc-position{position:absolute;width:64px;height:64px;z-index:3;transform-origin:bottom center}
-.npc-position .npc{position:static;display:block;width:100%;height:100%;image-rendering:pixelated;--idle-duration:var(--npc-duration,4s);--idle-distance:-1px}
+.npc-position .npc{position:static;display:block;width:100%;height:100%;image-rendering:pixelated;--idle-duration:var(--npc-duration,2.8s);--idle-distance:-2px}
 .npc--enter{animation:npc-enter 260ms ease-out}
-@keyframes frog-idle{50%{transform:translateY(var(--idle-distance,-1px))}}
-@keyframes frog-worried{45%{transform:translateX(-1px)}55%{transform:translateX(1px)}}
-@keyframes happy-hop{45%{transform:translateY(-4px)}}
+@keyframes frog-idle{50%{transform:translateY(var(--idle-distance,-2px))}}
+@keyframes frog-worried{45%{transform:translateX(-2px)}55%{transform:translateX(2px)}}
+@keyframes happy-hop{45%{transform:translateY(-7px)}}
 @keyframes npc-enter{from{opacity:.72;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 
 /* The light sits above background, props and sprites, but below the hotspot buttons. */
@@ -88,21 +88,22 @@
 @keyframes gentle-appear{from{opacity:.88}to{opacity:1}}
 
 .main-menu__title,.main-menu__actions{position:relative;z-index:1}
-.main-menu__logo{animation:title-float 5s ease-in-out infinite}
-@keyframes title-float{50%{transform:translateY(-3px)}}
+.main-menu__logo{animation:title-float 3.8s ease-in-out infinite}
+@keyframes title-float{50%{transform:translateY(-5px)}}
 .main-menu--enter .menu-button{animation:control-appear 260ms ease-out both}
 .main-menu--enter .menu-button:nth-child(2){animation-delay:25ms}
 .main-menu--enter .menu-button:nth-child(3){animation-delay:50ms}
 .main-menu--enter .menu-button:nth-child(4){animation-delay:75ms}
 .main-menu--enter .menu-button:disabled{animation:none}
 @keyframes control-appear{from{opacity:.8;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
-.main-menu::before,.main-menu::after,.scene--party::before,.scene--party::after{content:'';position:absolute;width:3px;height:3px;background:#fff3bf;opacity:.38;pointer-events:none;animation:soft-sparkle 6s ease-in-out infinite}
+.main-menu::before,.main-menu::after,.scene--party::before,.scene--party::after{content:'';position:absolute;width:4px;height:4px;background:#fff3bf;opacity:.55;pointer-events:none;animation:soft-sparkle 5s ease-in-out infinite}
 .main-menu::before{left:10%;top:46%;box-shadow:28px 65px #fff3bf,12px 145px #fff3bf}
 .main-menu::after{right:11%;top:52%;box-shadow:-18px 78px #fff3bf,5px 155px #fff3bf;animation-delay:-3s}
-.scene--party::before{z-index:4;left:25%;top:23%;box-shadow:30px 12px #fff3bf,90px -3px #f7d9a8}
-.scene--party::after{z-index:4;right:24%;top:27%;box-shadow:-24px 17px #f7d9a8;animation-delay:-3s}
-@keyframes soft-sparkle{50%{opacity:.16;transform:translateY(-3px)}}
+.scene--party::before{z-index:4;left:25%;top:23%;box-shadow:30px 12px #fff3bf,90px -3px #f7d9a8,45px 32px #f7d9a8}
+.scene--party::after{z-index:4;right:24%;top:27%;box-shadow:-24px 17px #f7d9a8,-55px 35px #fff3bf;animation-delay:-2.5s}
+@keyframes soft-sparkle{50%{opacity:.25;transform:translateY(-4px)}}
 .credits-frog{animation:credits-idle 4.5s ease-in-out infinite}
+.credits-logo{display:block;width:120px;height:auto;margin:18px auto;image-rendering:auto}
 @keyframes credits-idle{50%{transform:translateY(-1px)}}
 .credits--enter h2,.credits--enter blockquote,.credits--enter>p{animation:gentle-appear 300ms ease-out}
 .credits--enter .credits-frog{animation:gentle-appear 300ms ease-out,credits-idle 4.5s ease-in-out infinite}

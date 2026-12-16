@@ -110,7 +110,7 @@ describe('narrative engine extensions',()=>{
  });
  it('respects the shared cafe cooldown and avoids the preceding topic',()=>{
   const s=state();s.day=4;s.introDay=4;s.eventHistory=[{id:'daily_group_cafe',turn:0,variant:'egg'},{id:'ambiguous',turn:0},{id:'story_overheard_laughter',turn:0},{id:'breeze',turn:12}];
-  const c={...content,events:content.events.filter(item=>!item.id.startsWith('side_')&&(!item.id.startsWith('daily_')||item.id==='daily_group_cafe'))};const e=new GameEngine(s,c,()=>{},()=>0);e.startActivity('walk','cafe');
+  const c={...content,desires:content.desires.filter(item=>item.id!=='plant'),events:content.events.filter(item=>!item.id.startsWith('side_')&&(!item.id.startsWith('daily_')||item.id==='daily_group_cafe'))};const e=new GameEngine(s,c,()=>{},()=>0);e.startActivity('walk','cafe');
   expect(s.currentEvent).toBeNull();expect(s.actions).toBe(1);
   e.startActivity('walk','cafe');expect(s.currentEvent?.id).toBe('daily_group_cafe');expect(s.currentEvent?.variant).toBe('pineapple');
  });

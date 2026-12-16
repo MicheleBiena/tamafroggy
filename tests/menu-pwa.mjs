@@ -41,9 +41,9 @@ try {
  // A valid in-progress save opens at the exact node; menu and credits do not mutate it.
  const raw=JSON.stringify(fixture);await seed(page,raw);assert.equal(await page.getByRole('button',{name:'Continua',exact:true}).isEnabled(),true);
  await page.getByRole('button',{name:'Crediti',exact:true}).click();
- const menuCredits=[];for(let i=0;i<3;i++){menuCredits.push(await page.locator('.credits').locator('h2,p,blockquote').allTextContents());if(i===1)assert.equal(await page.getByRole('link',{name:'GitHub'}).getAttribute('href'),'https://github.com/MicheleBiena/');if(i<2)await page.locator('[data-action="credits-next"]').click();}
+ const menuCredits=[];for(let i=0;i<2;i++){menuCredits.push(await page.locator('.credits').locator('h2,p,blockquote').allTextContents());if(i===1)assert.equal(await page.getByRole('link',{name:'GitHub'}).getAttribute('href'),'https://github.com/MicheleBiena/');if(i<1)await page.locator('[data-action="credits-next"]').click();}
  assert.match(menuCredits[0].join(' '),/DELTARUNE/);assert.match(menuCredits[1].join(' '),/Michele Biena/);
- assert.equal(await page.getByRole('link',{name:'GitHub'}).count(),0); // Page 3 has no external link.
+ assert.match(await page.locator('.credits').innerText(),/Chiudi/);assert.doesNotMatch(await page.locator('.credits').innerText(),/festa|domani|liberamente/i);
  await page.locator('[data-action="credits-skip"]').click();assert.equal(await page.evaluate(()=>localStorage.getItem('tamafroggy-save')),raw);
  await page.getByRole('button',{name:'Continua',exact:true}).click();assert.match(await page.locator('.story').innerText(),/Come vuoi reagire/);
  await page.locator('[data-action="menu"]').click();assert.equal(await page.evaluate(()=>localStorage.getItem('tamafroggy-save')),raw);
@@ -61,9 +61,9 @@ try {
  const finalDay=structuredClone(fixture);finalDay.day=7;finalDay.introDay=7;finalDay.actions=4;finalDay.moment='evening';finalDay.dayEnded=true;finalDay.currentActivity=null;finalDay.currentEvent={id:'story_party_day',node:'finale',automatic:'day7_party',participants:[]};finalDay.automatic={queue:['day7_party'],completed:[]};
  await seed(page,JSON.stringify(finalDay));await page.getByRole('button',{name:'Continua',exact:true}).click();await page.locator('[data-choice="party_final_home"]').click();await page.locator('.story [data-action="advance"]').click();
  const endingCredits=[];for(let i=0;i<3;i++){endingCredits.push(await page.locator('.credits').locator('h2,p,blockquote').allTextContents());if(i<2)await page.locator('[data-action="credits-next"]').click();}
- assert.deepEqual(endingCredits,menuCredits);await page.locator('[data-action="credits-skip"]').click();
+ assert.deepEqual(endingCredits.slice(0,2),menuCredits);assert.match(endingCredits[2].join(' '),/festa.*domani/i);await page.locator('[data-action="credits-skip"]').click();
  // Corrupt and future-version saves remain untouched and cannot be continued.
  for(const value of ['not-json','{"version":999}']){await seed(page,value);assert.equal(await page.getByRole('button',{name:'Continua',exact:true}).isDisabled(),true);page.once('dialog',dialog=>dialog.dismiss());await page.getByRole('button',{name:'Nuova partita',exact:true}).click();assert.equal(await page.evaluate(()=>localStorage.getItem('tamafroggy-save')),value);}
  await page.close();assert.deepEqual(failures,[]);
- console.log('Menu/PWA checks passed: layouts, manifest, icons, save protection, import/export and identical credits.');
+ console.log('Menu/PWA checks passed: layouts, manifest, icons, save protection, import/export and contextual credits.');
 } finally { await browser.close(); }

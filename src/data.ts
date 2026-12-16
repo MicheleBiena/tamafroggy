@@ -18,13 +18,20 @@ export const content: Content = {
  automatic:[...initialTriggers,...laterTriggers],
 
  activities: [
-  {id:'rest',name:'Riposare',category:'rest',locations:['home'],effects:[{type:'stat',stat:'socialEnergy',amount:15},{type:'emotion',emotion:'relaxed'}]},
-  {id:'read',name:'Leggere',category:'personal',locations:['home','park'],hobby:'reading',effects:[{type:'stat',stat:'serenity',amount:8}]},
-  {id:'quiet_time',name:'Prendersi un momento',category:'personal',locations:['home'],effects:[{type:'stat',stat:'serenity',amount:4}]},
-  ...(['music','games','nature','cooking','art','sport','cinema'] as const).map((hobby,i) => ({id:`hobby_${hobby}`,name:['Ascoltare musica','Giocare a un videogioco','Curare una pianta','Preparare qualcosa','Disegnare','Fare un po’ di movimento','Guardare un film'][i]!,category:'personal' as const,locations:['home'],hobby,effects:[{type:'stat' as const,stat:'serenity' as const,amount:6}]})),
+  {id:'rest',name:'Riposare',category:'rest',locations:['home'],effects:[{type:'stat',stat:'socialEnergy',amount:22},{type:'emotion',emotion:'relaxed'}]},
+  {id:'read',name:'Leggere',category:'personal',locations:['home','park'],hobby:'reading',effects:[{type:'stat',stat:'socialEnergy',amount:12},{type:'stat',stat:'serenity',amount:8}]},
+  {id:'quiet_time',name:'Prendersi un momento',category:'personal',locations:['home'],effects:[{type:'stat',stat:'socialEnergy',amount:15},{type:'stat',stat:'serenity',amount:4}]},
+  ...(['music','games','nature','cooking','art','sport','cinema'] as const).map((hobby,i) => ({id:`hobby_${hobby}`,name:['Ascoltare musica','Giocare a un videogioco','Curare una pianta','Preparare qualcosa','Disegnare','Fare un po’ di movimento','Guardare un film'][i]!,category:'personal' as const,locations:['home'],hobby,effects:[{type:'stat' as const,stat:'socialEnergy' as const,amount:12},{type:'stat' as const,stat:'serenity' as const,amount:6}]})),
   {id:'message',name:'Scrivere un messaggio',category:'communication',locations:['home'],effects:[{type:'stat',stat:'socialEnergy',amount:-4}]},
-  {id:'walk',name:'Fare una passeggiata',category:'outside',locations:['park','cafe','square'],effects:[{type:'stat',stat:'serenity',amount:3}]}],
- desires: [{id:'reading',text:'Vorrei leggere qualcosa.',condition:{hobby:'reading'}},{id:'rest',text:'Oggi preferirei restare a casa.',condition:{stat:'socialEnergy',op:'lt',value:35}},{id:'walk',text:'Mi piacerebbe fare una passeggiata.'}],
+  {id:'walk',name:'Fare una passeggiata',category:'outside',locations:['park','cafe','square'],effects:[{type:'stat',stat:'socialEnergy',amount:6},{type:'stat',stat:'serenity',amount:3}]}],
+ desires: [
+  {id:'reading',text:'Vorrei leggere qualcosa.',condition:{hobby:'reading'},relatedActivities:['read']},
+  {id:'games',text:'Mi piacerebbe giocare a un videogioco.',condition:{hobby:'games'},relatedActivities:['hobby_games']},
+  {id:'rest',text:'Oggi preferirei restare a casa.',boosts:[{condition:{stat:'socialEnergy',op:'lt',value:35},multiplier:3}],relatedActivities:['rest']},
+  {id:'walk',text:'Mi piacerebbe fare una passeggiata.',boosts:[{condition:{stat:'socialEnergy',op:'gte',value:60},multiplier:2}],relatedActivities:['walk']},
+  {id:'personal',text:'Vorrei dedicarmi un po’ di tempo.',boosts:[{condition:{stat:'serenity',op:'lt',value:40},multiplier:2}],relatedActivities:['quiet_time']},
+  {id:'plant',text:'Mi chiedo come stia la piantina al parco.',condition:{event:'side_nocciola_plant'},relatedActivities:['walk']}
+ ],
  events: [
   {id:'pip_invite',legacy:true,title:'Invito di Pip',category:'contextual',activities:['message'],npcs:['pip'],weight:1,thought:'Chissà cosa propone Pip.',start:'start',nodes:{start:{text:'Pip ti invita a fare qualcosa insieme.',choices:[{id:'pip_yes',text:'Volentieri, con calma.',effects:[{type:'relationship',npc:'pip',field:'familiarity',amount:3},{type:'schedule',event:'pip_followup',dayOffset:1}]},{id:'pip_no',text:'Oggi preferisco riposare.',effects:[{type:'schedule',event:'pip_followup',dayOffset:1},{type:'flag',flag:'pip_boundary',value:true}]}]}}},
   {id:'pip_followup',legacy:true,title:'Un messaggio da Pip',category:'priority',scheduledOnly:true,activities:['message'],npcs:['pip'],start:'start',nodes:{start:{text:'Il giorno dopo, Pip ti scrive: «Ci sentiamo quando ti va».',effects:[{type:'memory',memory:'pip_message'}]}}},

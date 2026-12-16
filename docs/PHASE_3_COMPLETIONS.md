@@ -23,6 +23,6 @@
 ## Bilanciamento e dati da confermare
 
 - D04 aggiunge **+3 fiducia verso Pepe per ciascuna risposta**, oltre ai valori proposti, senza distinguere una risposta come migliore. Senza questa modifica, partendo da 30, il catalogo non offriva abbastanza aumenti di fiducia per raggiungere la soglia 45 di C16. Michele Biena ha approvato il bilanciamento dopo un playtest della settimana fino ai titoli di coda.
-- Gli effetti narrativi sono additivi rispetto agli effetti base delle attività, come indicato nella specifica. La batteria consumata dall'attività di messaggistica si applica quindi a tutti i suoi rami, non soltanto a un rifiuto.
+- Gli effetti narrativi rimangono additivi rispetto alle attività, con un'eccezione introdotta dopo il playtest: il recupero base della batteria per un'attività individuale viene sospeso se un evento coinvolge NPC. I costi e gli altri effetti narrativi restano invariati; il costo della messaggistica si applica a tutti i suoi rami.
 - I crediti confermati in `src/credits.ts` indicano **Michele Biena**, il suo profilo GitHub e la citazione con attribuzione concordata a DELTARUNE. La fonte originale della citazione resta da verificare.
 - Gli sprite dei personaggi, il branding, gli sfondi e i tre overlay di Max sono definitivi; le icone dell'interfaccia e l'eventuale illustrazione della foto restano da realizzare.
