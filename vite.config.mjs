@@ -20,6 +20,10 @@ function iconManifest() {
 const protectedDirectory = ['**/laboratorio_sprite_non_entrare', '**/laboratorio_sprite_non_entrare/**'];
 export default defineConfig({
  base:process.env.TAMAFROGGY_BASE || './',
+ define:{
+  __MAX_STAGE_2_AVAILABLE__:JSON.stringify(existsSync(resolve('public/assets/props/max_stage_2.png'))),
+  __MAX_STAGE_3_AVAILABLE__:JSON.stringify(existsSync(resolve('public/assets/props/max_stage_3.png'))),
+ },
  plugins:[iconManifest()],
  server:{watch:{ignored:protectedDirectory}},
  test:{exclude:[...configDefaults.exclude,...protectedDirectory]}

@@ -1,5 +1,5 @@
 import './style.css';
-import { assets } from './assets';
+import { assets, maxOverlay } from './assets';
 import { credits } from './credits';
 import { battery, batteryLabel } from './battery';
 import { icon, iconFallbackFromName, type IconName } from './icons';
@@ -41,10 +41,12 @@ function startApp() {
  const validPlace=(p:string):p is Place=>p in assets.scenes;
  const scene=(place:Place, moment:Moment='morning', npcs:string[]=[], interactive=false, expression:Emotion|'sleeping'='neutral')=>{
   const pos=assets.positions[place]; const layout=assets.sceneLayouts[place]; const characters=npcs.filter(npc=>npc in assets.characters).slice(0,4); const positions=[4,23,65,80];
-  const frogStyle=layout?`left:${layout.frog.anchor[0]}%;top:${layout.frog.anchor[1]}%;width:${layout.frog.width}%;height:auto;aspect-ratio:1;translate:-50% -100%`:`left:${pos.pet[0]}%;top:${pos.pet[1]}%`;
-  const npcStyle=(i:number)=>{const configured=layout?.npc;const anchor=configured?.anchors[i] ?? configured?.anchors[0];return configured && anchor?`left:${anchor[0]}%;top:${anchor[1]}%;width:${configured.width}%;height:auto;aspect-ratio:1;translate:-50% -100%`:`left:${characters.length>1?positions[i]:pos.npc[0]}%;top:${pos.npc[1]}%`;};
+  const frogAnchor=layout?.frog.anchorsByNpcCount?.[characters.length] ?? layout?.frog.anchor;
+  const frogStyle=layout && frogAnchor?`left:${frogAnchor[0]}%;top:${frogAnchor[1]}%;width:${layout.frog.width}%;height:auto;aspect-ratio:1;translate:-50% -100%`:`left:${pos.pet[0]}%;top:${pos.pet[1]}%`;
+  const npcStyle=(i:number)=>{const configured=layout?.npc;const anchors=configured?.anchorsByNpcCount?.[characters.length] ?? configured?.anchors;const anchor=anchors?.[i] ?? anchors?.[0];return configured && anchor?`left:${anchor[0]}%;top:${anchor[1]}%;width:${configured.width}%;height:auto;aspect-ratio:1;translate:-50% -100%`:`left:${characters.length>1?positions[i]:pos.npc[0]}%;top:${pos.npc[1]}%`;};
+  const overlay=place==='park'?`<img class="scene__overlay" src="${maxOverlay(state)}" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none">`:'';
   const hotspots=layout?layout.hotspots.map(({menu,label,rect})=>`<button class="hotspot" data-menu="${menu}" aria-label="${label}" style="left:${rect[0]}%;top:${rect[1]}%;width:${rect[2]}%;height:${rect[3]}%"></button>`).join(''):`<button class="hotspot bed" data-menu="rest" aria-label="Letto: riposati"></button><button class="hotspot shelf" data-menu="personal" aria-label="Libreria: tempo per te"></button><button class="hotspot phone" data-menu="communication" aria-label="Telefono: messaggi"></button><button class="hotspot door" data-menu="outside" aria-label="Porta: esci di casa"></button><button class="hotspot window" data-menu="thought" aria-label="Finestra: guarda fuori"></button>`;
-  return `<div class="scene scene--${moment}" ${layout?`style="aspect-ratio:${layout.aspectRatio}"`:''} aria-label="${place==='home'?'Una stanza accogliente':`Scena: ${escape(content.locations.find(l=>l.id===place)?.name ?? place)}`}" role="group"><img class="scene__background" src="${assets.scenes[place]}" alt=""><div class="scene__light"></div><div class="pet" style="${frogStyle}"><img src="${assets.frogExpressions[expression]}" alt=""></div>${characters.map((npc,i)=>`<img class="npc ${characters.length>1?'npc--group':''}" style="${npcStyle(i)}" src="${assets.characters[npc as keyof typeof assets.characters]}" alt="">`).join('')}${interactive?hotspots:''}</div>`;
+  return `<div class="scene scene--${moment}" ${layout?`style="aspect-ratio:${layout.aspectRatio}"`:''} aria-label="${place==='home'?'Una stanza accogliente':`Scena: ${escape(content.locations.find(l=>l.id===place)?.name ?? place)}`}" role="group"><img class="scene__background" src="${assets.scenes[place]}" alt="">${overlay}<div class="scene__light"></div><div class="pet" style="${frogStyle}"><img src="${assets.frogExpressions[expression]}" alt=""></div>${characters.map((npc,i)=>`<img class="npc ${characters.length>1?'npc--group':''}" style="${npcStyle(i)}" src="${assets.characters[npc as keyof typeof assets.characters]}" alt="">`).join('')}${interactive?hotspots:''}</div>`;
  };
  const heading=(title:string,subtitle:string)=>`<header class="topline"><div><h1>${title}</h1>${subtitle?`<p>${subtitle}</p>`:''}</div></header>`;
  const back=`<button class="back" data-action="back">${icon('interface/back')} Indietro</button>`;
