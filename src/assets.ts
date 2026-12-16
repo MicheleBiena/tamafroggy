@@ -14,6 +14,7 @@ type SceneLayout = {
 };
 export const assets = {
  logo:asset('branding/logo-full.svg'),
+ menuBackground:asset('backgrounds/menu_background.png'),
  scenes: {home:asset('backgrounds/home.png'),park:asset('backgrounds/park.png'),cafe:asset('backgrounds/cafe.png'),square:asset('backgrounds/square.png')},
  squareParty:asset('backgrounds/square_party.png'),
  sceneLayouts: {
@@ -42,6 +43,9 @@ export function maxStage(state: Pick<GameState, 'day' | 'plant'> | null): 1 | 2 
 }
 export function maxOverlay(state: Pick<GameState, 'day' | 'plant'> | null): string {
  const stage=maxStage(state);
- const available=stage===3?__MAX_STAGE_3_AVAILABLE__:stage===2?__MAX_STAGE_2_AVAILABLE__:true;
- return asset(`props/max_stage_${available?stage:1}.png`);
+ const resolved=availableMaxStage(stage,__MAX_STAGE_2_AVAILABLE__,__MAX_STAGE_3_AVAILABLE__);
+ return asset(`props/max_stage_${resolved}.png`);
+}
+export function availableMaxStage(stage: 1 | 2 | 3, stage2: boolean, stage3: boolean): 1 | 2 | 3 {
+ return stage===3 && stage3?3:stage>=2 && stage2?2:1;
 }

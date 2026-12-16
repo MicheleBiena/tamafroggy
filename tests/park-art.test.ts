@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assets, maxOverlay, maxStage } from '../src/assets';
+import { assets, availableMaxStage, maxOverlay, maxStage } from '../src/assets';
 
 describe('park art',()=>{
  it('uses the existing virtual-day thresholds without requiring discovery or naming for the first stage',()=>{
@@ -8,8 +8,14 @@ describe('park art',()=>{
   for(const [day,stage] of [[2,1],[4,1],[5,2],[8,2],[9,3]] as const) {
    const state={day,plant};
    expect(maxStage(state)).toBe(stage);
-   expect(maxOverlay(state)).toMatch(/\/props\/max_stage_[123]\.png$/);
+   expect(maxOverlay(state)).toContain(`/props/max_stage_${stage}.png`);
   }
+ });
+ it('falls back to the nearest earlier available overlay',()=>{
+  expect(availableMaxStage(3,true,false)).toBe(2);
+  expect(availableMaxStage(3,false,false)).toBe(1);
+  expect(availableMaxStage(2,false,true)).toBe(1);
+  expect(availableMaxStage(3,true,true)).toBe(3);
  });
  it('keeps sprite canvases inside the scene and separated for up to four NPCs',()=>{
   const layout=assets.sceneLayouts.park!;

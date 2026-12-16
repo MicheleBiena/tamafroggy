@@ -19,11 +19,11 @@ try {
    await page.evaluate(value=>localStorage.setItem('tamafroggy-save',JSON.stringify(value)),save);
    await page.reload();await page.getByRole('button',{name:'Continua',exact:true}).click();
   };
-  const check=async expectedNpcs=>{
+  const check=async (expectedNpcs,stage=1)=>{
    const scene=page.locator('.scene-frame .scene'),bg=scene.locator('.scene__background'),overlay=scene.locator('.scene__overlay');
    await bg.evaluate(img=>img.decode());await overlay.evaluate(img=>img.decode());
    assert.ok((await bg.getAttribute('src')).endsWith('/assets/backgrounds/park.png'));
-   assert.ok((await overlay.getAttribute('src')).endsWith('/assets/props/max_stage_1.png'));
+   assert.ok((await overlay.getAttribute('src')).endsWith(`/assets/props/max_stage_${stage}.png`));
    const info=await overlay.evaluate(img=>({width:img.naturalWidth,height:img.naturalHeight,rendering:getComputedStyle(img).imageRendering,events:getComputedStyle(img).pointerEvents}));
    assert.deepEqual(info,{width:160,height:144,rendering:'pixelated',events:'none'});
    assert.equal(await bg.evaluate(img=>getComputedStyle(img).imageRendering),'pixelated');
@@ -42,10 +42,13 @@ try {
   };
   const solo=structuredClone(fixture);solo.currentEvent={id:'breeze',node:'start'};
   await open(solo);await check(0);
-  for(const [day,plant] of [[3,{discoveredDay:1,named:false,flowerSeen:false}],[4,{discoveredDay:1,named:true,flowerSeen:false}],[8,{discoveredDay:1,named:true,flowerSeen:true}]]) {
+  if(process.env.UI_SCREENSHOTS && (width===390 || width===1280)) {await mkdir('test-results',{recursive:true});await page.locator('.scene-frame').screenshot({path:`test-results/max-stage-1-${width}.png`});}
+  for(const [day,plant,stage] of [[3,{discoveredDay:1,named:false,flowerSeen:false},1],[4,{discoveredDay:1,named:true,flowerSeen:false},2],[7,{discoveredDay:1,named:true,flowerSeen:false},2],[8,{discoveredDay:1,named:true,flowerSeen:true},3]]) {
    const later=structuredClone(solo);Object.assign(later,{day,introDay:Math.min(day,7),freeMode:day>=8,plant});later.currentActivity.token=`${day}:0`;
-   await open(later);await check(0);
+   await open(later);await check(0,stage);
    assert.deepEqual((await page.evaluate(()=>JSON.parse(localStorage.getItem('tamafroggy-save')))).plant,plant);
+   if(process.env.UI_SCREENSHOTS && (width===390 || width===1280) && (day===4 || day===8)) await page.locator('.scene-frame').screenshot({path:`test-results/max-stage-${stage}-${width}.png`});
+   await page.reload();await page.getByRole('button',{name:'Continua',exact:true}).click();await check(0,stage);
   }
   await open(fixture);await check(1);
   if(process.env.UI_SCREENSHOTS && (width===390 || width===1280)) {await mkdir('test-results',{recursive:true});await page.locator('.scene-frame').screenshot({path:`test-results/park-${width}.png`});}
@@ -54,7 +57,7 @@ try {
   assert.match(await page.locator('.story').innerText(),/foto tutti insieme/i);
   if(process.env.UI_SCREENSHOTS && (width===390 || width===1280)) await page.locator('.scene-frame').screenshot({path:`test-results/park-group-${width}.png`});
   await page.reload();await page.getByRole('button',{name:'Continua',exact:true}).click();await check(4);
-  assert.ok(!requests.some(url=>/max_stage_[23]\.png/.test(url)),'unavailable stages must not be requested');
+  assert.ok([1,2,3].every(stage=>requests.some(url=>url.includes(`/max_stage_${stage}.png`))),'all existing stages must load');
   assert.deepEqual(errors,[]);
   await page.close();
  }

@@ -22,7 +22,7 @@
 
 ## Bilanciamento e dati da confermare
 
-- D04 aggiunge provvisoriamente **+3 fiducia verso Pepe per ciascuna risposta**, oltre ai valori proposti, senza distinguere una risposta come migliore. Senza questa modifica, partendo da 30, il catalogo non offriva abbastanza aumenti di fiducia per raggiungere la soglia 45 di C16. Il ritmo di crescita va verificato nel playtest.
+- D04 aggiunge **+3 fiducia verso Pepe per ciascuna risposta**, oltre ai valori proposti, senza distinguere una risposta come migliore. Senza questa modifica, partendo da 30, il catalogo non offriva abbastanza aumenti di fiducia per raggiungere la soglia 45 di C16. Michele Biena ha approvato il bilanciamento dopo un playtest della settimana fino ai titoli di coda.
 - Gli effetti narrativi sono additivi rispetto agli effetti base delle attività, come indicato nella specifica. La batteria consumata dall'attività di messaggistica si applica quindi a tutti i suoi rami, non soltanto a un rifiuto.
-- Il nome **Michele Biena** nei crediti è configurato come provvisorio in `src/credits.ts`. Citazione, attribuzione e URL GitHub restano disattivati finché non vengono confermati. Nessuna attribuzione o URL è stata inventata.
-- I PNG dei personaggi e il branding sono definitivi; sfondi, icone dell?interfaccia, eventuale sprite di Max e illustrazione della foto restano da realizzare.
+- I crediti confermati in `src/credits.ts` indicano **Michele Biena**, il suo profilo GitHub e la citazione con attribuzione concordata a DELTARUNE. La fonte originale della citazione resta da verificare.
+- Gli sprite dei personaggi, il branding, gli sfondi e i tre overlay di Max sono definitivi; le icone dell'interfaccia e l'eventuale illustrazione della foto restano da realizzare.

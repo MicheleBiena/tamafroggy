@@ -1,6 +1,6 @@
 # TamaFroggy – Vita da rana
 
-Vertical slice giocabile di un gioco narrativo sulla vita quotidiana di una rana nel villaggio. Gli sprite dei personaggi, gli sfondi degli ambienti e il branding sono definitivi; le icone dell'interfaccia sono provvisorie.
+Versione 0.4.0 di un gioco narrativo sulla vita quotidiana di una rana nel villaggio. La fase 4 comprende gli sfondi definitivi degli ambienti e della schermata iniziale, la Piazza festiva, i tre stadi grafici di Max e il posizionamento responsive dei personaggi. Gli sprite e il branding sono definitivi; le icone dell'interfaccia sono provvisorie.
 
 Richiede Node.js 22 o 24 e npm. Eseguire `npm install`, `npm run dev`, quindi aprire l'indirizzo mostrato da Vite. L'interfaccia giocabile è disponibile anche nella build statica in `dist`, con percorsi relativi per GitHub Pages. La console di debug è disponibile soltanto sul server di sviluppo aggiungendo `?debug` all'indirizzo. Nessun servizio o dato remoto è utilizzato dal gioco.
 
@@ -8,7 +8,9 @@ Richiede Node.js 22 o 24 e npm. Eseguire `npm install`, `npm run dev`, quindi ap
 
 L'inizio di una nuova partita e l'importazione sostituiscono il salvataggio solo dopo conferma. Se il salvataggio è corrotto o incompatibile, l'autosalvataggio rimane bloccato; esportarlo prima di sostituirlo. Se lo spazio o l'accesso a localStorage non sono disponibili, la console segnala l'errore e la sessione resta in memoria.
 
-La fase 3 comprende l'arco dei primi sette giorni, i quattro finali della festa, i crediti e gli eventi della modalità libera. I personaggi, le scene e le varianti narrative sono documentati in `docs/`. I crediti attribuiscono ideazione, game design, sviluppo e grafica a Michele Biena e riportano il suo profilo GitHub. La citazione riporta l'attribuzione concordata a DELTARUNE; verificarne la fonte originale prima della pubblicazione. I contenuti restano da sottoporre a playtesting narrativo.
+La fase 3 comprende l'arco dei primi sette giorni, i quattro finali della festa, i crediti e gli eventi della modalità libera. Michele Biena ha completato un playtest della settimana narrativa fino ai titoli di coda, approvando ambientazioni, narrativa e meccaniche. I personaggi, le scene e le varianti narrative sono documentati in `docs/`. I crediti attribuiscono ideazione, game design, sviluppo e grafica a Michele Biena e riportano il suo profilo GitHub. La citazione riporta l'attribuzione concordata a DELTARUNE; la fonte originale resta da verificare.
+
+Animazioni aggiuntive, audio e polish finale appartengono alla fase successiva. Le verifiche browser automatizzate non attestano il funzionamento su dispositivi fisici.
 
 Le battute completate dalle scene sintetiche e le decisioni di bilanciamento sono elencate in [PHASE_3_COMPLETIONS.md](docs/PHASE_3_COMPLETIONS.md).
 
