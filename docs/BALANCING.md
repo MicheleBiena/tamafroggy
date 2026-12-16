@@ -1,4 +1,6 @@
-﻿# Batteria sociale e desideri
+# Batteria sociale e desideri
+
+La v1.0.0 mantiene invariato il bilanciamento della v0.9.1; i confronti sottostanti documentano le versioni storiche.
 
 La batteria è distinta da serenità e vicinanza e limitata a 0–100 dopo ogni effetto. Non cambia con il tempo reale o il passaggio al giorno successivo. I segmenti sono `ceil(valore / 20)`: 0 = 0, 1–20 = 1, 21–40 = 2, 41–60 = 3, 61–80 = 4, 81–100 = 5. Perciò anche una riduzione da 100 a 84 non cambia i cinque segmenti visibili.
 
