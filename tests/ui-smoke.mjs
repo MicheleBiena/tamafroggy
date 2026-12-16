@@ -168,12 +168,12 @@ try {
  assert.deepEqual(migrated.relationships,oldSave.relationships);
  await legacy.getByRole('button',{name:'Chiederle come sta.'}).click();
  assert.equal(await legacy.locator('.dayline .turns i.done').count(),1,'phase 2 event resumed and action completed');
- const imageReady=async locator=>{
+ const imageReady=async (locator,expectedSize=64)=>{
   const image=locator.first();
   await image.evaluate(img=>img.decode());
   const info=await image.evaluate(img=>({width:img.naturalWidth,height:img.naturalHeight,rendering:getComputedStyle(img).imageRendering,box:img.getBoundingClientRect().toJSON()}));
   assert.equal(info.width,32);assert.equal(info.height,32);assert.equal(info.rendering,'pixelated');
-  assert.equal(info.box.width,64);assert.equal(info.box.height,64);
+  assert.ok(Math.abs(info.box.width-expectedSize)<0.1);assert.ok(Math.abs(info.box.height-expectedSize)<0.1);
  };
  const fixture=JSON.parse(phase2);
  const openSave=async save=>{
@@ -190,7 +190,7 @@ try {
  for(const location of ['home','park','cafe','square']) {
   const save=structuredClone(fixture);save.location=location;
   await openSave(save);
-  assert.ok((await legacy.locator('.scene__background').getAttribute('src')).endsWith(`/locations/${location}.svg`));
+  assert.ok((await legacy.locator('.scene__background').getAttribute('src')).endsWith(location==='home'?'/backgrounds/home.png':`/locations/${location}.svg`));
   const expected={home:'Casa',park:'Parco',cafe:'Caffè',square:'Piazza'};
   assert.equal((await legacy.locator('.game-header .eyebrow').textContent()).toLowerCase(),expected[location].toLowerCase());
   assert.ok((await legacy.locator('.npc').getAttribute('src')).endsWith('/characters/luna.png'));
@@ -211,7 +211,7 @@ try {
  const sleeping=structuredClone(friends);sleeping.actions=4;sleeping.dayEnded=true;sleeping.moment='evening';
  await openSave(sleeping);
  assert.ok((await legacy.locator('.pet img').getAttribute('src')).endsWith('/characters/frog_sleeping.png'));
- await imageReady(legacy.locator('.pet img'));
+ await imageReady(legacy.locator('.pet img'),(await legacy.locator('.scene').boundingBox()).width*0.2);
  const table=structuredClone(fixture);table.location='cafe';table.currentEvent={id:'daily_group_cafe',node:'start',variant:'teal',participants:['pip','nocciola','luna','pepe']};
  await openSave(table);assert.match(await legacy.locator('.story').innerText(),/Il verde acqua esiste/);
  assert.equal(await legacy.locator('.npc').count(),4);assert.equal(await legacy.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);

@@ -1,6 +1,6 @@
 # TamaFroggy – Vita da rana
 
-Vertical slice giocabile di un gioco narrativo sulla vita quotidiana di una rana nel villaggio. Gli sprite dei personaggi e il branding sono definitivi; ambientazioni e icone dell'interfaccia sono provvisorie.
+Vertical slice giocabile di un gioco narrativo sulla vita quotidiana di una rana nel villaggio. Gli sprite dei personaggi, lo sfondo della Casa e il branding sono definitivi; le altre ambientazioni e le icone dell'interfaccia sono provvisorie.
 
 Richiede Node.js 22 o 24 e npm. Eseguire `npm install`, `npm run dev`, quindi aprire l'indirizzo mostrato da Vite. L'interfaccia giocabile è disponibile anche nella build statica in `dist`, con percorsi relativi per GitHub Pages. La console di debug è disponibile soltanto sul server di sviluppo aggiungendo `?debug` all'indirizzo. Nessun servizio o dato remoto è utilizzato dal gioco.
 
