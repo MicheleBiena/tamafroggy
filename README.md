@@ -1,6 +1,6 @@
 # TamaFroggy – Vita da rana
 
-Release candidate 0.9.0 di un gioco narrativo sulla vita quotidiana di una rana nel villaggio. La fase 4 comprende gli sfondi definitivi degli ambienti e della schermata iniziale, la Piazza festiva, i tre stadi grafici di Max e il posizionamento responsive dei personaggi. La fase 5 aggiunge animazioni CSS, illuminazione per ambiente e momento, transizioni e supporto al movimento ridotto. La release candidate aggiorna crediti, navigazione interna, grammatica, animazioni, batteria sociale e selezione dei desideri. Gli sprite e il branding sono definitivi; le icone dell'interfaccia sono provvisorie.
+Release candidate 0.9.1 di un gioco narrativo sulla vita quotidiana di una rana nel villaggio. La fase 4 comprende gli sfondi definitivi degli ambienti e della schermata iniziale, la Piazza festiva, i tre stadi grafici di Max e il posizionamento responsive dei personaggi. La fase 5 aggiunge animazioni CSS, illuminazione per ambiente e momento, transizioni e supporto al movimento ridotto. La release candidate aggiorna crediti, navigazione interna, grammatica, animazioni, batteria sociale e selezione dei desideri. Gli sprite e il branding sono definitivi; le icone dell'interfaccia sono provvisorie.
 
 Richiede Node.js 22 o 24 e npm. Eseguire `npm install`, `npm run dev`, quindi aprire l'indirizzo mostrato da Vite. L'interfaccia giocabile è disponibile anche nella build statica in `dist`, con percorsi relativi per GitHub Pages. La console di debug è disponibile soltanto sul server di sviluppo aggiungendo `?debug` all'indirizzo. Nessun servizio o dato remoto è utilizzato dal gioco.
 
@@ -10,7 +10,7 @@ L'inizio di una nuova partita e l'importazione sostituiscono il salvataggio solo
 
 La batteria sociale recupera con le attività individuali, tenendo conto delle interruzioni sociali; i desideri sono selezionati una volta per giornata virtuale. Valori, esempi e limiti sono in [BALANCING.md](docs/BALANCING.md). Il tasto Indietro può chiudere schermate e sottomenu quando il browser supporta la History API, senza annullare la partita; il comportamento delle app installate dipende dal dispositivo.
 
-La fase 3 comprende l'arco dei primi sette giorni, i quattro finali della festa, i crediti e gli eventi della modalità libera. Michele Biena ha completato un playtest della settimana narrativa fino ai titoli di coda, approvando ambientazioni, narrativa e meccaniche. I personaggi, le scene e le varianti narrative sono documentati in `docs/`. I crediti attribuiscono ideazione, game design, sviluppo e grafica a Michele Biena e riportano il suo profilo GitHub. La citazione riporta l'attribuzione concordata a DELTARUNE; la fonte originale resta da verificare.
+La fase 3 comprende l'arco dei primi sette giorni, i quattro finali della festa, i crediti e gli eventi della modalità libera. Michele Biena ha completato un playtest della settimana narrativa fino ai titoli di coda, approvando ambientazioni, narrativa e meccaniche. I personaggi, le scene e le varianti narrative sono documentati in `docs/`. I crediti attribuiscono ideazione, game design, sviluppo e grafica a Michele Biena e riportano il suo profilo GitHub. L'autore ha verificato la fonte originale della citazione attribuita a DELTARUNE.
 
 L'audio non è ancora integrato. Le verifiche browser automatizzate non attestano il funzionamento su dispositivi fisici.
 

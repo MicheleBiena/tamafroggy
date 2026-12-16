@@ -12,7 +12,7 @@ function topic(id:string,lines:Line[],replies:Reply[]):EventVariant {
  ],choices:replies.map((reply,index)=>({id:`daily_group_cafe_${id}_${index}`,text:reply.text,next:`reply_${index}`}))}};
  replies.forEach((reply,index)=>{
   const effects:Effect[]=reply.listen?[{type:'stat',stat:'socialEnergy',amount:-1}]:[
-   {type:'stat',stat:'socialEnergy',amount:-3},
+   {type:'stat',stat:'socialEnergy',amount:-4},
    ...(['pip','nocciola','luna','pepe'].map(npc=>({type:'relationship' as const,npc,field:'familiarity' as const,amount:1})))
   ];
   effects.push({type:'memory',memory:'questioni_fondamentali'});

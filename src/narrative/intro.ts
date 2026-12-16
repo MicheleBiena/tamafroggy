@@ -37,10 +37,10 @@ function parkFollowup(id:string,short:boolean):EventDefinition {
  ]},cancel:{text:'',dialogues:[line('pip','Va bene, ci vediamo dopo!')]}};
  const options:Option[]=short?[
   {id:'followup_pip_short_home',text:'Torno a casa.',speaker:'pip',response:'Giusto! Ci vediamo domani.'},
-  {id:'followup_pip_short_join',text:'Mi unisco agli altri.',speaker:'pip',response:'Grande! Allora andiamo.',effects:[{type:'stat',stat:'socialEnergy',amount:-4}]},
+  {id:'followup_pip_short_join',text:'Mi unisco agli altri.',speaker:'pip',response:'Grande! Allora andiamo.',effects:[{type:'stat',stat:'socialEnergy',amount:-5}]},
   {id:'followup_pip_short_stay',text:'Resto al parco.',speaker:'pip',response:'Va bene, ti lasciamo il pallone.',effects:[{type:'stat',stat:'serenity',amount:2}]}
  ]:[
-  {id:'followup_pip_full_continue',text:'Continuiamo.',speaker:'pip',response:'E allora via!',effects:[{type:'stat',stat:'socialEnergy',amount:-5}]},
+  {id:'followup_pip_full_continue',text:'Continuiamo.',speaker:'pip',response:'E allora via!',effects:[{type:'stat',stat:'socialEnergy',amount:-7}]},
   {id:'followup_pip_full_stop',text:'Mi fermo qui.',speaker:'pip',response:'Ah, già? Va bene, ci sentiamo dopo!'},
   {id:'followup_pip_full_rest',text:'Sediamoci prima un momento.',speaker:'pip',response:'Certo. In effetti ho sete.',effects:[{type:'stat',stat:'socialEnergy',amount:3}]}
  ];

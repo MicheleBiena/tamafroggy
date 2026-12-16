@@ -55,10 +55,10 @@ const preparations:EventDefinition={id:'story_party_preparations',title:'Prepara
   {id:'preparations_luna',text:'Decorazioni con Luna.',next:'luna'}, {id:'preparations_pip',text:'Un gioco con Pip.',next:'pip'},
   {id:'preparations_nocciola',text:'Cibo con Nocciola.',next:'nocciola'},{id:'preparations_pepe',text:'Musica con Pepe.',next:'pepe'},
   {id:'preparations_hello',text:'Passo solo per un saluto.',next:'hello'}]},
- luna:{text:'Luna parla dei nastri che ha scelto.',dialogues:[line('luna','Secondo te questi colori stanno bene insieme?')],effects:[stat('socialEnergy',-3),stat('serenity',2),rel('luna','familiarity',2)]},
- pip:{text:'Pip propone qualche idea per un gioco.',dialogues:[line('pip','Ho un elenco. Per ora è corto.')],effects:[stat('socialEnergy',-3),stat('serenity',2),rel('pip','familiarity',2)]},
- nocciola:{text:'Nocciola racconta cosa sta preparando.',dialogues:[line('nocciola','Spero che bastino i biscotti.')],effects:[stat('socialEnergy',-3),stat('serenity',2),rel('nocciola','familiarity',2)]},
- pepe:{text:'Pepe parla della musica.',dialogues:[line('pepe','Ho tolto dalla lista le canzoni scelte da Pip. Quasi tutte.')],effects:[stat('socialEnergy',-3),stat('serenity',2),rel('pepe','familiarity',2)]},
+ luna:{text:'Luna parla dei nastri che ha scelto.',dialogues:[line('luna','Secondo te questi colori stanno bene insieme?')],effects:[stat('socialEnergy',-4),stat('serenity',2),rel('luna','familiarity',2)]},
+ pip:{text:'Pip propone qualche idea per un gioco.',dialogues:[line('pip','Ho un elenco. Per ora è corto.')],effects:[stat('socialEnergy',-4),stat('serenity',2),rel('pip','familiarity',2)]},
+ nocciola:{text:'Nocciola racconta cosa sta preparando.',dialogues:[line('nocciola','Spero che bastino i biscotti.')],effects:[stat('socialEnergy',-4),stat('serenity',2),rel('nocciola','familiarity',2)]},
+ pepe:{text:'Pepe parla della musica.',dialogues:[line('pepe','Ho tolto dalla lista le canzoni scelte da Pip. Quasi tutte.')],effects:[stat('socialEnergy',-4),stat('serenity',2),rel('pepe','familiarity',2)]},
  hello:{text:'La rana saluta il gruppo.',dialogues:[line('pip','A presto!')]}
 }};
 
@@ -69,8 +69,8 @@ const party:EventDefinition={id:'story_party_day',title:'Il giorno della festa',
   {id:'party_final_short',text:'Passare per un breve saluto.',next:'short'},
   {id:'party_final_friend',text:'Passare la serata con un amico.',next:'friend'},
   {id:'party_final_home',text:'Restare a casa.',next:'home'}]},
- full:{scene:'square',text:'In piazza il gruppo prova un gioco inventato da Pip.',dialogues:[line('pepe','Non credo sia legalmente possibile perdere così tante volte allo stesso gioco.')],effects:[stat('socialEnergy',-6),stat('serenity',3),memory('serata_piazza')]},
- short:{scene:'square',text:'La rana passa in piazza per salutare.',dialogues:[line('luna','Sono contenta che tu sia passata!')],effects:[stat('socialEnergy',-2),stat('serenity',2),memory('piccolo_saluto')]},
+ full:{scene:'square',text:'In piazza il gruppo prova un gioco inventato da Pip.',dialogues:[line('pepe','Non credo sia legalmente possibile perdere così tante volte allo stesso gioco.')],effects:[stat('socialEnergy',-8),stat('serenity',3),memory('serata_piazza')]},
+ short:{scene:'square',text:'La rana passa in piazza per salutare.',dialogues:[line('luna','Sono contenta che tu sia passata!')],effects:[stat('socialEnergy',-3),stat('serenity',2),memory('piccolo_saluto')]},
  friend:{text:'Con chi vuoi passare la serata?',choices:[
   {id:'party_friend_pip',text:'Pip',next:'friend_pip'},{id:'party_friend_nocciola',text:'Nocciola',next:'friend_nocciola'},
   {id:'party_friend_luna',text:'Luna',next:'friend_luna'},{id:'party_friend_pepe',text:'Pepe',next:'friend_pepe'}]},

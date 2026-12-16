@@ -14,8 +14,8 @@ function daily(id:string,title:string,cooldown:number,locations:string[],activit
  return {id,title,category:'random',minDay:1,repeatable:true,cooldown,locations,activities,condition,start:'base',nodes:{base:{text:''}},variants};
 }
 const invitationReplies:Reply[]=[
- {text:'Volentieri!',speaker:'pip',response:'Grande! Andiamo!',effects:[stat('socialEnergy',-4),stat('serenity',2),rel('pip','familiarity',1)]},
- {text:'Solo per un pochino.',speaker:'pip',response:'Affare fatto.',effects:[stat('socialEnergy',-2),stat('serenity',2)]},
+ {text:'Volentieri!',speaker:'pip',response:'Grande! Andiamo!',effects:[stat('socialEnergy',-6),stat('serenity',2),rel('pip','familiarity',1)]},
+ {text:'Solo per un pochino.',speaker:'pip',response:'Affare fatto.',effects:[stat('socialEnergy',-3),stat('serenity',2)]},
  {text:'Oggi passo.',speaker:'pip',response:'Va bene, alla prossima!'},
  {text:'Oggi non ho molte energie.',speaker:'pip',response:"Allora riposati. Ci rifacciamo un'altra volta.",condition:{stat:'socialEnergy',op:'lte',value:30}}
 ];
@@ -68,9 +68,9 @@ const pepeTalk=daily('daily_pepe_smalltalk','Due parole con Pepe',8,['home','par
 
 const photo=daily('daily_group_photo','Una foto insieme',20,['park','square'],['walk'],[
  {...variant('daily_group_photo','photo','Luna tira fuori il telefono.',[line('luna','Aspettate! Facciamo una foto tutti insieme.'),line('pip','Sì!'),line('pepe','Perché?'),line('luna','Perché mi va.'),line('nocciola','Dove mi metto?')],[
-  {text:'Facciamo una foto normale.',speaker:'narrator',response:'Pip si mette in posa con un entusiasmo eccessivo.',effects:[stat('socialEnergy',-2),memory('foto_insieme')]},
-  {text:'Facciamo tutti una faccia buffa.',speaker:'narrator',response:'Pepe fa esattamente la stessa faccia di sempre.',effects:[stat('socialEnergy',-2),memory('foto_insieme')]},
-  {text:'Preferisco scattarvela io.',speaker:'narrator',response:'Luna consegna il telefono alla rana.',effects:[stat('socialEnergy',-2),memory('foto_insieme')]},
+  {text:'Facciamo una foto normale.',speaker:'narrator',response:'Pip si mette in posa con un entusiasmo eccessivo.',effects:[stat('socialEnergy',-3),memory('foto_insieme')]},
+  {text:'Facciamo tutti una faccia buffa.',speaker:'narrator',response:'Pepe fa esattamente la stessa faccia di sempre.',effects:[stat('socialEnergy',-3),memory('foto_insieme')]},
+  {text:'Preferisco scattarvela io.',speaker:'narrator',response:'Luna consegna il telefono alla rana.',effects:[stat('socialEnergy',-3),memory('foto_insieme')]},
   {text:'Non mi va di fare foto oggi.',speaker:'luna',response:'Va bene! Nessun problema.'}
  ]),npcs:['pip','nocciola','luna','pepe']}
 ]);
@@ -80,8 +80,8 @@ const disagreement=daily('daily_group_disagreement','Programmi diversi',16,['hom
  variant('daily_group_disagreement','plans','Il gruppo discute dei programmi.',[
   line('pip','Andiamo al parco?'),line('pepe','Io preferirei stare al bar.'),line('luna','A me va bene tutto.'),line('nocciola','In realtà volevo fare un giro da solo.'),line('pip','Ma non possiamo fare qualcosa tutti insieme?'),line('pip','Tu che dici?')
  ],[
-  {text:'Io andrei al parco.',speaker:'pip',response:'Possiamo incontrare gli altri più tardi.',effects:[stat('socialEnergy',-2)]},
-  {text:'Preferisco il bar.',speaker:'pepe',response:'Ottima decisione.',effects:[stat('socialEnergy',-2)]},
+  {text:'Io andrei al parco.',speaker:'pip',response:'Possiamo incontrare gli altri più tardi.',effects:[stat('socialEnergy',-3)]},
+  {text:'Preferisco il bar.',speaker:'pepe',response:'Ottima decisione.',effects:[stat('socialEnergy',-3)]},
   {text:'Anche io vorrei fare un giro per conto mio.',speaker:'nocciola',response:'Allora buona passeggiata!',effects:[stat('serenity',2)]},
   {text:'Possiamo anche fare cose diverse, no?',speaker:'luna',response:'In effetti possiamo vederci dopo.'}
  ])

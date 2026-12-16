@@ -22,7 +22,7 @@ export const content: Content = {
   {id:'read',name:'Leggere',category:'personal',locations:['home','park'],hobby:'reading',effects:[{type:'stat',stat:'socialEnergy',amount:12},{type:'stat',stat:'serenity',amount:8}]},
   {id:'quiet_time',name:'Prendersi un momento',category:'personal',locations:['home'],effects:[{type:'stat',stat:'socialEnergy',amount:15},{type:'stat',stat:'serenity',amount:4}]},
   ...(['music','games','nature','cooking','art','sport','cinema'] as const).map((hobby,i) => ({id:`hobby_${hobby}`,name:['Ascoltare musica','Giocare a un videogioco','Curare una pianta','Preparare qualcosa','Disegnare','Fare un po’ di movimento','Guardare un film'][i]!,category:'personal' as const,locations:['home'],hobby,effects:[{type:'stat' as const,stat:'socialEnergy' as const,amount:12},{type:'stat' as const,stat:'serenity' as const,amount:6}]})),
-  {id:'message',name:'Scrivere un messaggio',category:'communication',locations:['home'],effects:[{type:'stat',stat:'socialEnergy',amount:-4}]},
+  {id:'message',name:'Scrivere un messaggio',category:'communication',locations:['home'],effects:[{type:'stat',stat:'socialEnergy',amount:-6}]},
   {id:'walk',name:'Fare una passeggiata',category:'outside',locations:['park','cafe','square'],effects:[{type:'stat',stat:'socialEnergy',amount:6},{type:'stat',stat:'serenity',amount:3}]}],
  desires: [
   {id:'reading',text:'Vorrei leggere qualcosa.',condition:{hobby:'reading'},relatedActivities:['read']},

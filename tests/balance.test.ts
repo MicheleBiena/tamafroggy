@@ -15,15 +15,15 @@ describe('social battery balance',()=>{
   expect(sequence(20,['hobby_games','hobby_games','hobby_games','hobby_games']).levels).toEqual([20,32,44,56,68]);
   expect(sequence(20,['read','quiet_time','read','quiet_time']).levels).toEqual([20,32,47,59,74]);
   expect(sequence(20,['rest','read','quiet_time','hobby_games']).levels).toEqual([20,42,54,69,81]);
-  expect(sequence(20,['read','quiet_time','walk','message']).levels).toEqual([20,32,47,53,49]);
-  expect(sequence(20,['message','message','message','message']).levels).toEqual([20,16,12,8,4]);
+  expect(sequence(20,['read','quiet_time','walk','message']).levels).toEqual([20,32,47,53,47]);
+  expect(sequence(20,['message','message','message','message']).levels).toEqual([20,14,8,2,0]);
  });
  it('keeps individual event recovery once and suppresses it when an NPC interrupts',()=>{
   const solitary=make(),solo=new GameEngine(solitary,quietContent,()=>{},()=>0);
   solo.startActivity('hobby_games','home','daily_home_hobby');resolve(solo);expect(solitary.stats.socialEnergy).toBe(32);
   const social=make(),encounter=new GameEngine(social,quietContent,()=>{},()=>0);
   encounter.startActivity('hobby_games','home','side_pip_videogame');encounter.advance('side_pip_game_accept');encounter.advance();encounter.advance('side_pip_game_controller');encounter.advance();
-  expect(social.stats.socialEnergy).toBe(18);
+  expect(social.stats.socialEnergy).toBe(17);
  });
  it('preserves the interruption across a save and never changes the chosen initial energy',()=>{
   for(const initial of [0,20,60,100])expect(make(initial).stats.socialEnergy).toBe(initial);
@@ -31,7 +31,7 @@ describe('social battery balance',()=>{
   const state=make(),engine=new GameEngine(state,quietContent,s=>store.save(s),()=>0);
   engine.startActivity('hobby_games','home','side_pip_videogame');engine.advance('side_pip_game_accept');
   const loaded=store.load();expect(loaded.status).toBe('ok');if(loaded.status!=='ok')throw Error('save');
-  const resumed=new GameEngine(loaded.state,quietContent,s=>store.save(s),()=>0);resumed.advance();resumed.advance('side_pip_game_controller');resumed.advance();expect(loaded.state.stats.socialEnergy).toBe(18);
+  const resumed=new GameEngine(loaded.state,quietContent,s=>store.save(s),()=>0);resumed.advance();resumed.advance('side_pip_game_controller');resumed.advance();expect(loaded.state.stats.socialEnergy).toBe(17);
  });
  it('clamps both bounds, keeps five segments, and gives no passive next-day energy',()=>{
   expect(sequence(97,['rest']).levels).toEqual([97,100]);expect(sequence(2,['message']).levels).toEqual([2,0]);

@@ -10,8 +10,8 @@ const side=(id:string,title:string,minDay:number,locations:string[],activities:s
 const sport=side('side_pip_new_sport','Uno sport senza regolamento',1,['park'],['walk'],branches('side_pip_new_sport','Pip ha sistemato alcuni sassi per terra e tiene un pallone sotto il braccio.',[
  line('pip','Ho inventato uno sport.'),line('pip','Si gioca come a calcio, però puoi prendere la palla con le mani se hai entrambi i piedi fuori dal campo.'),line('pip','E ogni tre punti bisogna cambiare direzione.'),line('pip','Ah, e quei sassi sono importanti, ma non ho ancora deciso perché.'),line('pip','Facciamo una partita?')
 ],[
- {id:'side_pip_sport_rules',text:'Va bene, spiegami le regole.',speaker:'pip',response:'Ottimo! Le decidiamo mentre giochiamo.',effects:[stat('socialEnergy',-4),stat('serenity',3),memory('sport_senza_regole')]},
- {id:'side_pip_sport_shots',text:'Facciamo semplicemente due tiri?',speaker:'pip',response:'Va bene. Ma i sassi li lasciamo.',effects:[stat('socialEnergy',-3),stat('serenity',2),memory('sport_senza_regole')]},
+ {id:'side_pip_sport_rules',text:'Va bene, spiegami le regole.',speaker:'pip',response:'Ottimo! Le decidiamo mentre giochiamo.',effects:[stat('socialEnergy',-6),stat('serenity',3),memory('sport_senza_regole')]},
+ {id:'side_pip_sport_shots',text:'Facciamo semplicemente due tiri?',speaker:'pip',response:'Va bene. Ma i sassi li lasciamo.',effects:[stat('socialEnergy',-4),stat('serenity',2),memory('sport_senza_regole')]},
  {id:'side_pip_sport_watch',text:'Preferisco guardare.',speaker:'pip',response:"Allora fai l'arbitro!",effects:[stat('socialEnergy',-1),stat('serenity',2)]},
  {id:'side_pip_sport_later',text:"Magari un'altra volta.",speaker:'pip',response:'Perfetto, avrò tempo per migliorare il regolamento.'}
 ]));
@@ -35,14 +35,14 @@ gameNodes.reply_0!.next='after';gameNodes.after={text:'Dopo qualche partita, Pip
  {id:'side_pip_game_controller',text:"Certo, anche quello dell'altra volta.",next:'controller'},
  {id:'side_pip_game_explain',text:'Vuoi che ti spieghi come faccio?',next:'explain'},
  {id:'side_pip_game_coop',text:'Facciamo una partita in cooperativa?',next:'coop'}]};
-for(const [id,response] of [['controller','Esatto! Finalmente mi capisci.'],['explain','Sì, ma non dirlo a nessuno.'],['coop','Ottima idea. Così se perdiamo è colpa di entrambi.']] as const) gameNodes[id]={text:'',dialogues:[line('pip',response)],effects:[stat('socialEnergy',-2),rel('pip','familiarity',2),stat('serenity',2),memory('colpa_controller')]};
+for(const [id,response] of [['controller','Esatto! Finalmente mi capisci.'],['explain','Sì, ma non dirlo a nessuno.'],['coop','Ottima idea. Così se perdiamo è colpa di entrambi.']] as const) gameNodes[id]={text:'',dialogues:[line('pip',response)],effects:[stat('socialEnergy',-3),rel('pip','familiarity',2),stat('serenity',2),memory('colpa_controller')]};
 const videogame=side('side_pip_videogame','La rivincita',2,['home'],['message','hobby_games'],gameNodes);
 
 const favour=side('side_pip_favour','Un favore',2,['home','square'],['message','walk'],branches('side_pip_favour','Pip chiede un favore.',[
  line('pip','Ehi, mi faresti un favore?'),line('pip','Dovrei sistemare alcune scatole in piazza. Ci mettiamo cinque minuti.'),line('narrator','La pila di scatole è decisamente più grande del previsto.'),line('pip','Forse dieci.')
 ],[
- {id:'side_pip_favour_yes',text:'Va bene, ti aiuto.',speaker:'pip',response:'Grazie! Da solo ci avrei messo una vita.',effects:[stat('socialEnergy',-5),rel('pip','familiarity',2)]},
- {id:'side_pip_favour_some',text:'Posso aiutarti con un paio di scatole.',speaker:'pip',response:'Già meglio di niente!',effects:[stat('socialEnergy',-2),rel('pip','familiarity',1)]},
+ {id:'side_pip_favour_yes',text:'Va bene, ti aiuto.',speaker:'pip',response:'Grazie! Da solo ci avrei messo una vita.',effects:[stat('socialEnergy',-7),rel('pip','familiarity',2)]},
+ {id:'side_pip_favour_some',text:'Posso aiutarti con un paio di scatole.',speaker:'pip',response:'Già meglio di niente!',effects:[stat('socialEnergy',-3),rel('pip','familiarity',1)]},
  {id:'side_pip_favour_no',text:'Oggi non riesco, mi dispiace.',speaker:'pip',response:'Tranquilla, chiedo a Pepe.'},
  {id:'side_pip_favour_joke',text:'Questi sarebbero cinque minuti?',speaker:'pip',response:'Dipende da quanto siamo ottimisti.'}
 ]));
@@ -96,7 +96,7 @@ const quiet=side('side_nocciola_quiet_company','Senza bisogno di parlare',1,['pa
  line('nocciola','Ciao. Vuoi sederti?'),line('nocciola','Non mi manca molto per finire il capitolo.')
 ],[
  {id:'side_nocciola_quiet_sit',text:'Certo, continua pure a leggere.',speaker:'narrator',response:'Nocciola sorride e torna al suo libro. Trascorre qualche minuto in silenzio.',effects:[stat('serenity',3),stat('socialEnergy',-1),memory('senza_parlare')]},
- {id:'side_nocciola_quiet_book',text:'Che cosa stai leggendo?',speaker:'narrator',response:'Nocciola chiude il libro e inizia a raccontarne la trama.',effects:[stat('serenity',2),stat('socialEnergy',-2),rel('nocciola','familiarity',2),memory('senza_parlare')]},
+ {id:'side_nocciola_quiet_book',text:'Che cosa stai leggendo?',speaker:'narrator',response:'Nocciola chiude il libro e inizia a raccontarne la trama.',effects:[stat('serenity',2),stat('socialEnergy',-3),rel('nocciola','familiarity',2),memory('senza_parlare')]},
  {id:'side_nocciola_quiet_walk',text:'Preferisco fare ancora un giro.',speaker:'nocciola',response:'Va bene. Ci vediamo dopo.'}
 ]));
 quiet.nodes.reply_1!.effects=quiet.nodes.reply_1!.effects!.filter(effect=>effect.type!=='memory');
@@ -108,7 +108,7 @@ const drawing=side('side_luna_drawing','Le case storte',1,['home','park'],['mess
 ],[
  {id:'side_luna_drawing_houses',text:'Mi piacciono proprio le case storte.',speaker:'luna',response:'Davvero? Pensavo di doverle rifare.',effects:[rel('luna','trust',2),memory('case_storte')]},
  {id:'side_luna_drawing_like',text:'Che cosa ti piace di questo disegno?',speaker:'luna',response:'Mmm... i colori del cielo, forse.',effects:[rel('luna','trust',2),memory('case_storte')]},
- {id:'side_luna_drawing_together',text:'Ti va di disegnare qualcosa insieme?',speaker:'luna',response:'Sì! Aspetta, ho altre matite.',effects:[stat('socialEnergy',-2),stat('serenity',3),rel('luna','familiarity',2),memory('case_storte')]},
+ {id:'side_luna_drawing_together',text:'Ti va di disegnare qualcosa insieme?',speaker:'luna',response:'Sì! Aspetta, ho altre matite.',effects:[stat('socialEnergy',-3),stat('serenity',3),rel('luna','familiarity',2),memory('case_storte')]},
  {id:'side_luna_drawing_thanks',text:'Non me ne intendo molto, ma grazie per avermelo mostrato.',speaker:'luna',response:'Figurati!',effects:[rel('luna','familiarity',1),memory('case_storte')]}
 ]));
 const unanswered=side('side_luna_unanswered_message','Il messaggio visualizzato',2,['home','cafe'],['message','walk'],branches('side_luna_unanswered_message','Luna racconta del messaggio che ha scritto a Pepe.',[

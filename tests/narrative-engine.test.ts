@@ -190,7 +190,7 @@ describe('narrative engine extensions',()=>{
   for(const [choice,expected] of [['daily_group_photo_photo_3',false],['daily_group_photo_photo_0',true]] as const){
    const s=state(),before=structuredClone(s.relationships),e=new GameEngine(s,content,()=>{},()=>0);e.startActivity('walk','square','daily_group_photo');e.advance(choice);e.advance();
    expect(s.memories.includes('foto_insieme')).toBe(expected);expect(s.memories.filter(item=>item==='foto_insieme').length).toBe(expected?1:0);
-   expect(s.stats.socialEnergy).toBe(expected?48:50);if(!expected)for(const npc of ['pip','nocciola','luna','pepe']){expect(s.relationships[npc]!.trust).toBe(before[npc]!.trust);expect(s.relationships[npc]!.familiarity).toBe(before[npc]!.familiarity);}
+   expect(s.stats.socialEnergy).toBe(expected?47:50);if(!expected)for(const npc of ['pip','nocciola','luna','pepe']){expect(s.relationships[npc]!.trust).toBe(before[npc]!.trust);expect(s.relationships[npc]!.familiarity).toBe(before[npc]!.familiarity);}
   }
  });
  it('lets Pepe reach the proposed trust threshold without favoring a particular answer',()=>{
