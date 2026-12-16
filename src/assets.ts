@@ -14,7 +14,8 @@ type SceneLayout = {
 };
 export const assets = {
  logo:asset('branding/logo-full.svg'),
- scenes: {home:asset('backgrounds/home.png'),park:asset('backgrounds/park.png'),cafe:asset('locations/cafe.svg'),square:asset('locations/square.svg')},
+ scenes: {home:asset('backgrounds/home.png'),park:asset('backgrounds/park.png'),cafe:asset('backgrounds/cafe.png'),square:asset('backgrounds/square.png')},
+ squareParty:asset('backgrounds/square_party.png'),
  sceneLayouts: {
   home:{aspectRatio:'160 / 144',frog:{anchor:[51.25,72.9167],width:20},hotspots:[
    {menu:'rest',label:'Letto: riposati',rect:[2,32,24,45]},
@@ -25,6 +26,10 @@ export const assets = {
   ]},
   park:{aspectRatio:'160 / 144',frog:{anchor:[50,91.6667],anchorsByNpcCount:[[50,91.6667],[57.5,90.2778],[50,97.2222],[50,97.2222],[50,97.2222]],width:20},
    npc:{width:20,anchors:[[40,74.3056]],anchorsByNpcCount:[[],[[36.25,90.2778]],[[40,74.3056],[66.25,70.1389]],[[16.25,97.2222],[40,74.3056],[66.25,70.1389]],[[16.25,97.2222],[40,74.3056],[66.25,70.1389],[83.75,97.2222]]]},hotspots:[]},
+  cafe:{aspectRatio:'160 / 144',frog:{anchor:[50,93.75],anchorsByNpcCount:[[50,93.75],[60,93.75],[50,99.3056],[50,99.3056],[50,99.3056]],width:20},
+   npc:{width:20,anchors:[[40,93.75]],anchorsByNpcCount:[[],[[40,93.75]],[[40,77.0833],[60,77.0833]],[[40,77.0833],[60,77.0833],[30,99.3056]],[[40,77.0833],[60,77.0833],[30,99.3056],[70,99.3056]]]},hotspots:[]},
+  square:{aspectRatio:'160 / 144',frog:{anchor:[50,93.75],anchorsByNpcCount:[[50,93.75],[60,93.75],[50,99.3056],[50,99.3056],[50,99.3056]],width:20},
+   npc:{width:20,anchors:[[40,93.75]],anchorsByNpcCount:[[],[[40,93.75]],[[40,77.0833],[60,77.0833]],[[40,77.0833],[60,77.0833],[30,99.3056]],[[40,77.0833],[60,77.0833],[30,99.3056],[70,99.3056]]]},hotspots:[]},
  } as Partial<Record<Place, SceneLayout>>,
  characters: {frog:asset('characters/frog.png'),pip:asset('characters/pip.png'),nocciola:asset('characters/nocciola.png'),luna:asset('characters/luna.png'),pepe:asset('characters/pepe.png')},
  frogExpressions: {neutral:asset('characters/frog.png'),happy:asset('characters/frog_happy.png'),tired:asset('characters/frog_tired.png'),worried:asset('characters/frog_worried.png'),sad:asset('characters/frog_sad.png'),relaxed:asset('characters/frog_relaxed.png'),sleeping:asset('characters/frog_sleeping.png')} satisfies Record<Emotion | 'sleeping',string>,

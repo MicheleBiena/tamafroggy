@@ -190,12 +190,12 @@ try {
  for(const location of ['home','park','cafe','square']) {
   const save=structuredClone(fixture);save.location=location;
   await openSave(save);
-  assert.ok((await legacy.locator('.scene__background').getAttribute('src')).endsWith(location==='home'||location==='park'?`/backgrounds/${location}.png`:`/locations/${location}.svg`));
+  assert.ok((await legacy.locator('.scene__background').getAttribute('src')).endsWith(`/backgrounds/${location}.png`));
   const expected={home:'Casa',park:'Parco',cafe:'Caffè',square:'Piazza'};
   assert.equal((await legacy.locator('.game-header .eyebrow').textContent()).toLowerCase(),expected[location].toLowerCase());
   assert.ok((await legacy.locator('.npc').getAttribute('src')).endsWith('/characters/luna.png'));
   assert.ok((await legacy.locator('.story__label img').getAttribute('src')).endsWith('/characters/luna.png'));
-  await imageReady(legacy.locator('.npc'),location==='park'?(await legacy.locator('.scene').boundingBox()).width*0.2:64);await imageReady(legacy.locator('.story__label img'));
+  await imageReady(legacy.locator('.npc'),location!=='home'?(await legacy.locator('.scene').boundingBox()).width*0.2:64);await imageReady(legacy.locator('.story__label img'));
  }
  const pip=structuredClone(fixture);pip.location='home';pip.currentEvent={id:'pip_invite',node:'start'};pip.currentActivity={id:'message',token:'1:0'};
  await openSave(pip);
