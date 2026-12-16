@@ -52,3 +52,71 @@
 .menu-button{box-shadow:0 2px 0 #344b3555}
 .menu-button--quiet{background:rgba(250,248,232,.94)}
 @media (min-width:600px){.is-menu .main-menu{min-height:calc(100dvh - 52px)}}
+
+/* Scene positioning stays on the wrappers; motion is applied to their images. */
+.pet{animation:none;transform-origin:bottom center}
+.pet img,.npc-position .npc{transform-origin:bottom center;animation:frog-idle var(--idle-duration,3.8s) ease-in-out infinite}
+.pet[data-emotion="tired"]{--idle-duration:5s;--idle-distance:-1px}
+.pet[data-emotion="worried"]{--idle-duration:3.3s;--idle-distance:-1px}
+.pet[data-emotion="worried"] img{animation-name:frog-worried}
+.pet[data-emotion="sad"]{--idle-duration:6s;--idle-distance:-1px}
+.pet[data-emotion="relaxed"],.pet[data-emotion="sleeping"]{--idle-duration:5s;--idle-distance:-1px}
+.pet--happy-enter{animation:happy-hop 300ms ease-out}
+.npc-position{position:absolute;width:64px;height:64px;z-index:3;transform-origin:bottom center}
+.npc-position .npc{position:static;display:block;width:100%;height:100%;image-rendering:pixelated;--idle-duration:var(--npc-duration,4s);--idle-distance:-1px}
+.npc--enter{animation:npc-enter 260ms ease-out}
+@keyframes frog-idle{50%{transform:translateY(var(--idle-distance,-1px))}}
+@keyframes frog-worried{45%{transform:translateX(-1px)}55%{transform:translateX(1px)}}
+@keyframes happy-hop{45%{transform:translateY(-4px)}}
+@keyframes npc-enter{from{opacity:.72;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+
+/* The light sits above background, props and sprites, but below the hotspot buttons. */
+.scene{--light-tint:rgba(255,239,199,.035)}
+.scene--noon{--light-tint:transparent}
+.scene--afternoon{--light-tint:rgba(217,150,76,.09)}
+.scene--evening{--light-tint:rgba(61,74,134,.20)}
+.scene--home.scene--morning{--light-tint:rgba(255,225,171,.04)}
+.scene--home.scene--afternoon{--light-tint:rgba(219,153,85,.065)}
+.scene--home.scene--evening{--light-tint:rgba(103,83,115,.13)}
+.scene--cafe.scene--morning{--light-tint:rgba(255,222,164,.055)}
+.scene--cafe.scene--afternoon{--light-tint:rgba(224,149,74,.085)}
+.scene--cafe.scene--evening{--light-tint:rgba(123,91,112,.14)}
+.scene--party.scene--evening{--light-tint:rgba(145,103,112,.11)}
+.scene .scene__light{z-index:4;background:var(--light-tint);transition:background-color 300ms ease;pointer-events:none}
+.scene .hotspot{z-index:6}
+.scene--enter,.story--enter,.view--enter{animation:gentle-appear 220ms ease-out}
+@keyframes gentle-appear{from{opacity:.88}to{opacity:1}}
+
+.main-menu__title,.main-menu__actions{position:relative;z-index:1}
+.main-menu__logo{animation:title-float 5s ease-in-out infinite}
+@keyframes title-float{50%{transform:translateY(-3px)}}
+.main-menu--enter .menu-button{animation:control-appear 260ms ease-out both}
+.main-menu--enter .menu-button:nth-child(2){animation-delay:25ms}
+.main-menu--enter .menu-button:nth-child(3){animation-delay:50ms}
+.main-menu--enter .menu-button:nth-child(4){animation-delay:75ms}
+.main-menu--enter .menu-button:disabled{animation:none}
+@keyframes control-appear{from{opacity:.8;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.main-menu::before,.main-menu::after,.scene--party::before,.scene--party::after{content:'';position:absolute;width:3px;height:3px;background:#fff3bf;opacity:.38;pointer-events:none;animation:soft-sparkle 6s ease-in-out infinite}
+.main-menu::before{left:10%;top:46%;box-shadow:28px 65px #fff3bf,12px 145px #fff3bf}
+.main-menu::after{right:11%;top:52%;box-shadow:-18px 78px #fff3bf,5px 155px #fff3bf;animation-delay:-3s}
+.scene--party::before{z-index:4;left:25%;top:23%;box-shadow:30px 12px #fff3bf,90px -3px #f7d9a8}
+.scene--party::after{z-index:4;right:24%;top:27%;box-shadow:-24px 17px #f7d9a8;animation-delay:-3s}
+@keyframes soft-sparkle{50%{opacity:.16;transform:translateY(-3px)}}
+.credits-frog{animation:credits-idle 4.5s ease-in-out infinite}
+@keyframes credits-idle{50%{transform:translateY(-1px)}}
+.credits--enter h2,.credits--enter blockquote,.credits--enter>p{animation:gentle-appear 300ms ease-out}
+.credits--enter .credits-frog{animation:gentle-appear 300ms ease-out,credits-idle 4.5s ease-in-out infinite}
+.memory--new{animation:memory-appear 340ms ease-out}
+@keyframes memory-appear{from{background:#e8efd9}to{background:#f5f3e8}}
+.battery i.battery--filling{animation:battery-fill 260ms ease-out}
+.battery i.battery--emptying{animation:battery-empty 260ms ease-out}
+@keyframes battery-fill{from{background:#e2e7d8}to{background:#91ab7e}}
+@keyframes battery-empty{from{background:#91ab7e}to{background:#e2e7d8}}
+button:not(:disabled):not(.hotspot){transition:background-color 150ms ease,box-shadow 150ms ease,filter 150ms ease,transform 150ms ease}
+button:not(:disabled):not(.hotspot):active{transform:translateY(1px);filter:brightness(.95)}
+.hotspot:active{background:#fff3}
+@media (hover:hover) and (pointer:fine){button:not(:disabled):not(.hotspot):hover{filter:brightness(.96)}.hotspot:hover{background:#fff3}}
+.reduce-motion *,.reduce-motion *::before,.reduce-motion *::after{animation:none!important;transition:none!important}
+.reduce-motion .main-menu::before,.reduce-motion .main-menu::after,.reduce-motion .scene--party::before,.reduce-motion .scene--party::after{display:none}
+.reduce-motion button:active{transform:none!important}
+@media (prefers-reduced-motion:reduce){.main-menu::before,.main-menu::after,.scene--party::before,.scene--party::after{display:none}button:active{transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}}

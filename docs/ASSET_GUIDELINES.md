@@ -10,6 +10,8 @@ Paths, emotion mappings and scene layouts are centralized in `src/assets.ts` and
 
 Optional `npc.anchors` and `npc.width` in a scene layout use the same bottom-center and width conventions, with an anchor per participant; when unspecified, existing NPC placement is preserved. `tests/home-scene.mjs` checks the home layout and interactions against a running Pages preview; set `UI_SCREENSHOTS=1` to save scene screenshots under the ignored `test-results/` directory.
 
+Character anchors remain on `.pet` and `.npc-position`; subtle CSS idle motion applies to the child image, and one-shot reactions or NPC entrances apply to the wrapper without changing its anchor. `.scene--<place>` and `.scene--<moment>` set `--light-tint`; `.scene--party` adds restrained festive decoration. The light overlay covers backgrounds, sprites and Max while remaining below interactive hotspots. The title logo and decorative points use CSS only. Both the in-game setting and `prefers-reduced-motion` stop motion and hide decorative particles. See `tests/visual-polish.mjs` for browser checks and optional screenshots.
+
 ## Park and environmental overlays
 
 The park uses the same 10:9 layout and 20%-wide character canvases. Bottom-center anchors depend on the NPC count: frog alone `(50,91.6667)`; with one NPC frog `(57.5,90.2778)` and NPC `(36.25,90.2778)`; with two to four NPCs frog `(50,97.2222)`, with NPC anchors respectively `[(40,74.3056),(66.25,70.1389)]`, `[(16.25,97.2222),(40,74.3056),(66.25,70.1389)]`, and `[(16.25,97.2222),(40,74.3056),(66.25,70.1389),(83.75,97.2222)]`. Values are percentages. These locations use the clearing and surrounding grass while leaving Max visible.
